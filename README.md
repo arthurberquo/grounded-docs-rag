@@ -3,8 +3,19 @@
 Hybrid search over technical documentation, with answers whose citations are checked in
 code. A claim is shown only if its quote really appears in the source it cites.
 
+The table shows how often one of the first five results proves the answer. Combining both
+searches beats each one alone. The reranker helps when the question uses other words, but
+it adds time and does not change the average.
+
 <!-- retrieval:start -->
-_Not measured yet. Run `uv run python -m evaluation.retrieval` to fill this table._
+| Search | Recall@5 | Identifiers | Paraphrases | Lookups | MRR@10 | Median latency |
+|---|---|---|---|---|---|---|
+| BM25 only | 79% | 100% | 44% | 94% | 0.60 | 1 ms |
+| Vector only | 69% | 83% | 39% | 88% | 0.54 | 3 ms |
+| Hybrid (RRF) | 83% | 100% | 50% | 100% | 0.70 | 4 ms |
+| Hybrid + reranker | 83% | 94% | 61% | 94% | 0.71 | 243 ms |
+
+52 questions over 825 chunks. Hybrid + reranker minus vector only, recall@5: 95% interval from +2 to +25 points.
 <!-- retrieval:end -->
 
 ## How it works
