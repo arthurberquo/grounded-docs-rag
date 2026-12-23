@@ -1,0 +1,4 @@
+data/delta-docs contains documentation from the Delta Lake project
+(https://github.com/delta-io/delta), commit 80907c03a85ca077255d18bbff17d4db689f7df1,
+Copyright (2021) The Delta Lake Project Authors, licensed under Apache License 2.0.
+The license text is in data/LICENSE-delta-lake.txt. The files are unmodified.
