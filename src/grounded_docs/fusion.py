@@ -1,5 +1,6 @@
 """Merge rankings that come from different retrievers."""
 
+from collections import defaultdict
 from collections.abc import Sequence
 
 
@@ -17,4 +18,8 @@ def reciprocal_rank_fusion(
 
     Example: [[7, 3], [3, 9]] ranks 3 first, because both lists found it.
     """
-    raise NotImplementedError("reciprocal_rank_fusion, in src/grounded_docs/fusion.py")
+    scores: defaultdict[int, float] = defaultdict(float)
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            scores[item] += 1 / (k + rank)
+    return sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))

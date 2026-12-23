@@ -29,4 +29,13 @@ def verify_claims(claims: Sequence[Claim], sources: Mapping[str, str]) -> Citati
     sensitive, because `delta.appendOnly` and `delta.appendonly` are different names.
     Keep the original order in both lists.
     """
-    raise NotImplementedError("verify_claims, in src/grounded_docs/citations.py")
+    supported, rejected = [], []
+    for claim in claims:
+        quote = _one_line(claim.quote)
+        source = _one_line(sources.get(claim.chunk_id, ""))
+        (supported if quote and quote in source else rejected).append(claim)
+    return CitationCheck(supported, rejected)
+
+
+def _one_line(text: str) -> str:
+    return " ".join(text.split())

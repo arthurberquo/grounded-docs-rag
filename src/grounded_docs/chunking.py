@@ -34,7 +34,15 @@ def window_spans(length: int, size: int, overlap: int) -> list[tuple[int, int]]:
     Example: length=8, size=5, overlap=2 returns [(0, 5), (3, 8)].
     A third window (6, 8) would only repeat text the second one already has.
     """
-    raise NotImplementedError("window_spans, in src/grounded_docs/chunking.py")
+    if size <= 0 or not 0 <= overlap < size:
+        raise ValueError("need size > 0 and 0 <= overlap < size")
+    spans = []
+    for start in range(0, length, size - overlap):
+        end = min(start + size, length)
+        spans.append((start, end))
+        if end == length:
+            break
+    return spans
 
 
 def chunk_sections(
