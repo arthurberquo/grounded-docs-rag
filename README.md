@@ -12,8 +12,8 @@ it adds time and does not change the average.
 |---|---|---|---|---|---|---|
 | BM25 only | 79% | 100% | 44% | 94% | 0.60 | 1 ms |
 | Vector only | 69% | 83% | 39% | 88% | 0.54 | 3 ms |
-| Hybrid (RRF) | 83% | 100% | 50% | 100% | 0.70 | 4 ms |
-| Hybrid + reranker | 83% | 94% | 61% | 94% | 0.71 | 243 ms |
+| Hybrid (RRF) | 83% | 100% | 50% | 100% | 0.70 | 5 ms |
+| Hybrid + reranker | 83% | 94% | 61% | 94% | 0.71 | 247 ms |
 
 52 questions over 825 chunks. Hybrid + reranker minus vector only, recall@5: 95% interval from +2 to +25 points.
 <!-- retrieval:end -->

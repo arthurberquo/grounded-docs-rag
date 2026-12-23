@@ -13,7 +13,7 @@
         "paraphrase": 0.4444444444444444,
         "lookup": 0.9375
       },
-      "median_latency_ms": 0.6747289999111672
+      "median_latency_ms": 0.6563124998137937
     },
     "dense": {
       "recall_at_1": 0.4230769230769231,
@@ -24,7 +24,7 @@
         "paraphrase": 0.3888888888888889,
         "lookup": 0.875
       },
-      "median_latency_ms": 2.9554580005424214
+      "median_latency_ms": 3.319187499982945
     },
     "hybrid": {
       "recall_at_1": 0.5769230769230769,
@@ -35,7 +35,7 @@
         "paraphrase": 0.5,
         "lookup": 1.0
       },
-      "median_latency_ms": 3.7915625007372
+      "median_latency_ms": 5.08410400016146
     },
     "hybrid_rerank": {
       "recall_at_1": 0.5961538461538461,
@@ -46,7 +46,7 @@
         "paraphrase": 0.6111111111111112,
         "lookup": 0.9375
       },
-      "median_latency_ms": 242.5673959996857
+      "median_latency_ms": 247.12818750049337
     }
   },
   "interval_vs_dense": {
