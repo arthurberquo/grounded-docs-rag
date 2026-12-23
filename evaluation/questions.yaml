@@ -1,0 +1,219 @@
+# Each question lists passages that prove the answer, copied from the docs. A retrieved
+# chunk is a hit when it contains any of them, with whitespace collapsed.
+#
+# identifier   names a property, option or exception exactly as the docs write it
+# paraphrase   describes the idea in other words, the way a user who lacks the term would
+# lookup       asks for one number, version or limit
+# unanswerable is about Delta or data platforms, but these docs do not cover it
+
+- kind: identifier
+  question: What is the default of delta.checkpointPolicy?
+  evidence: ["`classic` for classic Delta Lake checkpoints."]
+- kind: identifier
+  question: What does delta.dataSkippingNumIndexedCols set to -1 do?
+  evidence: ["A value of `-1` means to collect statistics for all columns."]
+- kind: identifier
+  question: What does delta.appendOnly prevent?
+  evidence: ["If append-only, existing records cannot be deleted"]
+- kind: identifier
+  question: When is ConcurrentDeleteDeleteException thrown?
+  evidence: ["occurs when a concurrent operation deleted a file that your operation also deletes"]
+- kind: identifier
+  question: What causes MetadataChangedException?
+  evidence: ["occurs when a concurrent transaction updates the metadata of a Delta table"]
+- kind: identifier
+  question: What are txnAppId and txnVersion used for?
+  evidence:
+    - "Delta table uses the combination of `txnAppId` and `txnVersion` to identify duplicate writes"
+    - "`txnVersion`: A monotonically increasing number that acts as transaction version."
+- kind: identifier
+  question: What does skipChangeCommits do in a streaming read?
+  evidence: ["`skipChangeCommits` (recommended): skip commits that contain data-changing operations"]
+- kind: identifier
+  question: What is withEventTimeOrder for?
+  evidence:
+    - "withEventTimeOrder: Whether the initial snapshot should be processed with event time order."
+    - "If you want to ensure no data drop during the initial snapshot processing"
+- kind: identifier
+  question: Where must schemaTrackingLocation be placed?
+  evidence: ["must be contained within the directory specified for the `checkpointLocation`"]
+- kind: identifier
+  question: What does spark.databricks.delta.optimize.maxThreads control?
+  evidence: ["maximum number of parallel jobs that `OPTIMIZE` runs"]
+- kind: identifier
+  question: What does spark.databricks.delta.retentionDurationCheck.enabled turn off?
+  evidence: ["you can turn off this safety check by setting the Spark configuration property `spark.databricks.delta.retentionDurationCheck.enabled`"]
+- kind: identifier
+  question: What does spark.databricks.delta.autoCompact.minNumFiles change?
+  evidence: ["change the minimum number of files required to trigger auto compaction"]
+- kind: identifier
+  question: What is stored in _metadata.row_commit_version?
+  evidence: ["The table version at which the row was last inserted or updated."]
+- kind: identifier
+  question: What does numDeletionVectorRowsRemoved report?
+  evidence: ["Total number of soft-deleted rows that were physically removed by rewriting those files."]
+- kind: identifier
+  question: What is converted_delta_version in a UniForm table?
+  evidence: ["The latest version of the Delta table for which metadata was successfully generated."]
+- kind: identifier
+  question: Which exception does a violated CHECK constraint throw?
+  evidence: ["Delta Lake throws an `InvariantViolationException`"]
+- kind: identifier
+  question: What does delta.setTransactionRetentionDuration define?
+  evidence: ["The shortest duration within which new snapshots will retain transaction identifiers"]
+- kind: identifier
+  question: What are the possible values of _change_type?
+  evidence: ["`insert`, `update_preimage` , `update_postimage`, `delete`"]
+
+- kind: paraphrase
+  question: How can I remove a few rows without rewriting the whole data file?
+  evidence: ["mark existing rows as removed without rewriting the Parquet file"]
+- kind: paraphrase
+  question: My nightly job wrote thousands of tiny files and reads got slow. What should I do?
+  evidence:
+    - "a large number of small files should be rewritten into a smaller number of larger files"
+    - "by coalescing small files into larger ones"
+    - "automatically reduce small file problems"
+- kind: paraphrase
+  question: Two jobs editing different days of the same table keep failing. How do I stop that?
+  evidence:
+    - "You can make the two sets of files disjoint by partitioning the table"
+    - "You can avoid this by making the separation explicit in the operation condition."
+- kind: paraphrase
+  question: Is it a bad idea to split a table by customer id?
+  evidence: ["If the cardinality of a column will be very high, do not use that column for partitioning."]
+- kind: paraphrase
+  question: I loaded wrong data yesterday. Can I bring the table back to how it was?
+  evidence:
+    - "You can restore a Delta table to its earlier state by using the `RESTORE` command."
+    - "Fix accidental deletes to a table"
+- kind: paraphrase
+  question: How do I send only the rows that were modified to another system?
+  evidence: ["Send a change data feed to downstream systems such as Kafka or RDBMS"]
+- kind: paraphrase
+  question: Will people querying the table be interrupted while I reorganize its files?
+  evidence: ["they are not interrupted when `OPTIMIZE` removes unnecessary files from the transaction log"]
+- kind: paraphrase
+  question: How do I free up storage taken by old versions nobody needs?
+  evidence:
+    - "You can remove files no longer referenced by a Delta table and are older than the retention threshold"
+    - "if you want to delete old files to save storage cost after overwriting the table"
+    - "data files are deleted only when you run [VACUUM]"
+- kind: paraphrase
+  question: Can another engine that only understands Iceberg read my table?
+  evidence: ["allows you to read Delta tables with Iceberg and Hudi clients"]
+- kind: paraphrase
+  question: A failed micro-batch ran again and I got duplicates. How do I make the write safe to repeat?
+  evidence:
+    - "Delta tables support the following `DataFrameWriter` options to make the writes idempotent"
+    - "Delta table uses the combination of `txnAppId` and `txnVersion` to identify duplicate writes"
+- kind: paraphrase
+  question: Can I change the name of a field without rewriting the data?
+  evidence:
+    - "without the need to rewrite the underlying Parquet files"
+    - "To rename columns without rewriting any of the columns' existing data"
+    - "you can drop or rename columns in the table without rewriting data files"
+- kind: paraphrase
+  question: How do I make the table reject rows with invalid values?
+  evidence: ["ensure that the quality and integrity of data added to a table is automatically verified"]
+- kind: paraphrase
+  question: Can one commit update two tables at the same time, all or nothing?
+  evidence: ["Delta Lake does not support multi-table transactions"]
+- kind: paraphrase
+  question: Is it safe to keep a frequently used table in memory with cache()?
+  evidence: ["You should not use Spark caching for the following reasons"]
+- kind: paraphrase
+  question: How do I remove target rows that disappeared from the source while upserting?
+  evidence: ["clause to `UPDATE` or `DELETE` records in the target table that do not have corresponding records in the source table"]
+- kind: paraphrase
+  question: An older client can no longer open my table after I turned on a new capability. Can I undo it?
+  evidence:
+    - "To remove a Delta table feature, you run an"
+    - "drop the deletion vectors table feature to enable compatibility with other Delta clients"
+- kind: paraphrase
+  question: How can I follow one record through every edit made to it?
+  evidence: ["A row keeps the same ID whenever it is modified"]
+- kind: paraphrase
+  question: My filters changed and the way data is laid out no longer helps. Do I have to rebuild the table?
+  evidence:
+    - "redefine clustering columns without rewriting existing data"
+    - "You can change clustering columns for a table at any time"
+
+- kind: lookup
+  question: How many clustering columns can a table have at most?
+  evidence: ["You can specify up to 4 clustering columns."]
+- kind: lookup
+  question: How long is table history kept by default?
+  evidence:
+    - "By default table history is retained for 30 days."
+    - "The default retention period of log files is 30 days"
+    - "`interval 30 days`"
+- kind: lookup
+  question: What is the default retention threshold for vacuum?
+  evidence:
+    - "The default retention threshold for the files is 7 days."
+    - "(7 days by default)"
+    - "`interval 1 week`"
+- kind: lookup
+  question: What target file size does auto compaction use by default?
+  evidence: ["By default will use 128 MB as the target file size."]
+- kind: lookup
+  question: How many files does a streaming micro-batch read by default?
+  evidence: ["How many new files to be considered in every micro-batch. The default is 1000."]
+- kind: lookup
+  question: Since which version does MERGE use deletion vectors?
+  evidence: ["| `MERGE` | 3.1.0 | 3.1.0 |"]
+- kind: lookup
+  question: In which version did type widening stop being a preview?
+  evidence: ["fully supported in Delta Lake 4.0 and above"]
+- kind: lookup
+  question: To which types can a long column be widened?
+  evidence: ["Supported wider types - Delta 4.0"]
+- kind: lookup
+  question: How much data should each partition hold at minimum?
+  evidence: ["if you expect data in that partition to be at least 1 GB"]
+- kind: lookup
+  question: How long must I wait between the two steps of dropping a feature with TRUNCATE HISTORY?
+  evidence:
+    - "two steps that must occur at least 24 hours apart"
+    - "After at least 24 hours have passed"
+    - "they must wait 24 hours to proceed with feature removal"
+- kind: lookup
+  question: Which protocol reader and writer versions does column mapping need?
+  evidence: ["- Reader version 2 or above."]
+- kind: lookup
+  question: From which version can row tracking be enabled on a table that already has data?
+  evidence:
+    - "on existing non-empty tables is available in Delta Lake 3.3.0 and above"
+    - "**Existing table**: Available from Delta 3.3 and above"
+- kind: lookup
+  question: How many leading columns get statistics by default?
+  evidence:
+    - "By default, the first 32 columns in a Delta table have statistics collected."
+    - "`delta.dataSkippingNumIndexedCols` | The number of columns"
+- kind: lookup
+  question: Which clause turns on schema evolution for a single merge?
+  evidence: ["add the `WITH SCHEMA EVOLUTION` clause after the `MERGE` keyword"]
+- kind: lookup
+  question: Which version introduced identity columns?
+  evidence: ["Delta Lake identity columns are supported in Delta Lake 3.3 and above."]
+- kind: lookup
+  question: Can I set a default value in the same ALTER TABLE that adds the column?
+  evidence: ["may not specify a default value for the new column"]
+
+- kind: unanswerable
+  question: How much does a Databricks SQL warehouse cost per hour?
+- kind: unanswerable
+  question: How do I define a row filter in Unity Catalog?
+- kind: unanswerable
+  question: How do I schedule a dbt model on a Delta table?
+- kind: unanswerable
+  question: How do I write a Delta table from Polars?
+- kind: unanswerable
+  question: What is the maximum number of rows a Delta table can hold?
+- kind: unanswerable
+  question: How do I build a vector search index over a Delta table?
+- kind: unanswerable
+  question: How do I encrypt individual columns with a customer-managed key?
+- kind: unanswerable
+  question: Which certification exam covers Delta Lake?

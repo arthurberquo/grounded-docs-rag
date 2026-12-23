@@ -1,0 +1,245 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "chunks": 825,
+  "questions": 52,
+  "modes": {
+    "bm25": {
+      "recall_at_1": 0.5,
+      "recall_at_5": 0.7884615384615384,
+      "mrr_at_10": 0.604830586080586,
+      "recall_at_5_by_kind": {
+        "identifier": 1.0,
+        "paraphrase": 0.4444444444444444,
+        "lookup": 0.9375
+      },
+      "median_latency_ms": 0.6563124998137937
+    },
+    "dense": {
+      "recall_at_1": 0.4230769230769231,
+      "recall_at_5": 0.6923076923076923,
+      "mrr_at_10": 0.5438492063492063,
+      "recall_at_5_by_kind": {
+        "identifier": 0.8333333333333334,
+        "paraphrase": 0.3888888888888889,
+        "lookup": 0.875
+      },
+      "median_latency_ms": 3.319187499982945
+    },
+    "hybrid": {
+      "recall_at_1": 0.5769230769230769,
+      "recall_at_5": 0.8269230769230769,
+      "mrr_at_10": 0.6957493894993895,
+      "recall_at_5_by_kind": {
+        "identifier": 1.0,
+        "paraphrase": 0.5,
+        "lookup": 1.0
+      },
+      "median_latency_ms": 5.08410400016146
+    },
+    "hybrid_rerank": {
+      "recall_at_1": 0.5961538461538461,
+      "recall_at_5": 0.8269230769230769,
+      "mrr_at_10": 0.7070741758241759,
+      "recall_at_5_by_kind": {
+        "identifier": 0.9444444444444444,
+        "paraphrase": 0.6111111111111112,
+        "lookup": 0.9375
+      },
+      "median_latency_ms": 247.12818750049337
+    }
+  },
+  "interval_vs_dense": {
+    "bm25": [
+      -0.038461538461538464,
+      0.23076923076923078
+    ],
+    "hybrid": [
+      0.019230769230769232,
+      0.25
+    ],
+    "hybrid_rerank": [
+      0.019230769230769232,
+      0.25
+    ]
+  },
+  "misses": [
+    {
+      "question": "What are txnAppId and txnVersion used for?",
+      "kind": "identifier",
+      "missed_by": [
+        "dense"
+      ]
+    },
+    {
+      "question": "What does spark.databricks.delta.retentionDurationCheck.enabled turn off?",
+      "kind": "identifier",
+      "missed_by": [
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "What does numDeletionVectorRowsRemoved report?",
+      "kind": "identifier",
+      "missed_by": [
+        "dense"
+      ]
+    },
+    {
+      "question": "What are the possible values of _change_type?",
+      "kind": "identifier",
+      "missed_by": [
+        "dense"
+      ]
+    },
+    {
+      "question": "How can I remove a few rows without rewriting the whole data file?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "dense",
+        "hybrid"
+      ]
+    },
+    {
+      "question": "My nightly job wrote thousands of tiny files and reads got slow. What should I do?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25"
+      ]
+    },
+    {
+      "question": "Two jobs editing different days of the same table keep failing. How do I stop that?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "dense"
+      ]
+    },
+    {
+      "question": "Is it a bad idea to split a table by customer id?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "dense"
+      ]
+    },
+    {
+      "question": "I loaded wrong data yesterday. Can I bring the table back to how it was?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25"
+      ]
+    },
+    {
+      "question": "How do I send only the rows that were modified to another system?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "dense",
+        "hybrid"
+      ]
+    },
+    {
+      "question": "Will people querying the table be interrupted while I reorganize its files?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "How do I free up storage taken by old versions nobody needs?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25"
+      ]
+    },
+    {
+      "question": "Can another engine that only understands Iceberg read my table?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "dense",
+        "hybrid"
+      ]
+    },
+    {
+      "question": "How do I make the table reject rows with invalid values?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "Can one commit update two tables at the same time, all or nothing?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "Is it safe to keep a frequently used table in memory with cache()?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "hybrid"
+      ]
+    },
+    {
+      "question": "How do I remove target rows that disappeared from the source while upserting?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "dense",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "An older client can no longer open my table after I turned on a new capability. Can I undo it?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "dense",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "How can I follow one record through every edit made to it?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "hybrid",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "My filters changed and the way data is laid out no longer helps. Do I have to rebuild the table?",
+      "kind": "paraphrase",
+      "missed_by": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "To which types can a long column be widened?",
+      "kind": "lookup",
+      "missed_by": [
+        "dense",
+        "hybrid_rerank"
+      ]
+    },
+    {
+      "question": "How much data should each partition hold at minimum?",
+      "kind": "lookup",
+      "missed_by": [
+        "bm25",
+        "dense"
+      ]
+    }
+  ]
+}
